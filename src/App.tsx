@@ -18,6 +18,7 @@ export function App() {
     const saved = localStorage.getItem('dashboard-darkmode');
     return saved === 'true';
   });
+  const [showNotifications, setShowNotifications] = useState(false);
 
   // Handle responsive sidebar behavior
   useEffect(() => {
@@ -77,7 +78,10 @@ export function App() {
         sidebarCollapsed={sidebarCollapsed}
         onToggleSidebar={() => setSidebarCollapsed(!sidebarCollapsed)}
         darkMode={darkMode}
-        onToggleDarkMode={() => setDarkMode(!darkMode)}>
+        onToggleDarkMode={() => setDarkMode(!darkMode)}
+        showNotifications={showNotifications}
+        onToggleNotifications={() => setShowNotifications(!showNotifications)}
+      >
         {renderPage()}
       </DashboardLayout>
     </LanguageProvider>

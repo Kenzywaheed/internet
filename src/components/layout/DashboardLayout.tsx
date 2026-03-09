@@ -11,6 +11,8 @@ interface DashboardLayoutProps {
   onToggleSidebar: () => void;
   darkMode: boolean;
   onToggleDarkMode: () => void;
+  showNotifications: boolean;
+  onToggleNotifications: () => void;
 }
 
 export function DashboardLayout({
@@ -20,7 +22,9 @@ export function DashboardLayout({
   sidebarCollapsed,
   onToggleSidebar,
   darkMode,
-  onToggleDarkMode
+  onToggleDarkMode,
+  showNotifications,
+  onToggleNotifications
 }: DashboardLayoutProps): React.ReactElement {
   const { isRTL } = useLanguage();
 
@@ -30,6 +34,8 @@ export function DashboardLayout({
         onToggleSidebar={onToggleSidebar}
         darkMode={darkMode}
         onToggleDarkMode={onToggleDarkMode}
+        showNotifications={showNotifications}
+        onToggleNotifications={onToggleNotifications}
       />
 
       <div className="flex flex-1 overflow-hidden">
